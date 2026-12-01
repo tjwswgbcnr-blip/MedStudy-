@@ -15,4 +15,16 @@ async function tasks(){const rows=check(await db.from('tasks').select('*').eq('u
 $('task').onsubmit=run(async()=>{check(await db.from('tasks').insert({...data($('task')),user_id:user.id}));$('task').reset();await tasks();status('Завдання збережено')});
 async function profile(){const p=check(await db.from('profiles').select('*').eq('user_id',user.id).maybeSingle());$('profileForm').elements.name.value=p?.name??'';$('profileForm').elements.theme.value=p?.theme==='light'?'light':'dark';document.body.classList.toggle('light',p?.theme==='light')}
 $('profileForm').onsubmit=run(async()=>{check(await db.from('profiles').upsert({...data($('profileForm')),user_id:user.id}));await profile();status('Профіль збережено')});$('logout').onclick=run(async()=>{check(await db.auth.signOut());await show(null);status('Вихід виконано')});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>['notes','tasks','profile'].forEach(t=>$(t).hidden=t!==b.dataset.tab));
-try{const c=JSON.parse(localStorage.getItem('medstudy-config'));if(c)await connect(c.url,c.key)}catch(e){status(e.message);$('setup').hidden=false}if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const SUPABASE_URL = 'https://lszrxleqfudtltqrmalo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_p-bGflfLXy7woa1s4OT41Q_P3oOIHYO';
+
+try {
+  await connect(SUPABASE_URL, SUPABASE_KEY);
+} catch (e) {
+  status(e.message);
+  $('setup').hidden = false;
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
