@@ -1,4 +1,6 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://lszrxleqfudtltqrmalo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_p-bGflfLXy7woa1s4OT41Q_P3oOIHYO';
 const $=id=>document.getElementById(id), status=s=>{$('status').textContent=s};let db,user,editing=null;
 const data=f=>Object.fromEntries(new FormData(f));
 function check(r){if(r.error)throw r.error;return r.data}
@@ -17,7 +19,6 @@ async function profile(){const p=check(await db.from('profiles').select('*').eq(
 $('profileForm').onsubmit=run(async()=>{check(await db.from('profiles').upsert({...data($('profileForm')),user_id:user.id}));await profile();status('Профіль збережено')});$('logout').onclick=run(async()=>{check(await db.auth.signOut());await show(null);status('Вихід виконано')});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>['notes','tasks','profile'].forEach(t=>$(t).hidden=t!==b.dataset.tab));
 const SUPABASE_URL = 'https://lszrxleqfudtltqrmalo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_p-bGflfLXy7woa1s4OT41Q_P3oOIHYO';
-
 try {
   await connect(SUPABASE_URL, SUPABASE_KEY);
 } catch (e) {
@@ -26,5 +27,6 @@ try {
 }
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js')
+    .catch(() => {});
 }
