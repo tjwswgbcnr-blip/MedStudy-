@@ -1,6 +1,4 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SUPABASE_URL = 'https://lszrxleqfudtltqrmalo.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_p-bGflfLXy7woa1s4OT41Q_P3oOIHYO';
 const $=id=>document.getElementById(id), status=s=>{$('status').textContent=s};let db,user,editing=null;
 const data=f=>Object.fromEntries(new FormData(f));
 function check(r){if(r.error)throw r.error;return r.data}
