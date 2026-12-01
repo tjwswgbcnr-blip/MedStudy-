@@ -1,7 +1,2 @@
-MedStudy 2.0 — тестова вебверсія
-1. Розпакуйте ZIP. Опублікуйте вміст папки на статичному HTTPS-хостингу (наприклад GitHub Pages). Не відкривайте index.html як локальний файл.
-2. У Supabase Authentication → URL Configuration встановіть Site URL на адресу опублікованого сайту. Налаштуйте дозволені redirect URLs за потреби.
-3. На сайті введіть Project URL та sb_publishable_ ключ. Не використовуйте secret/service_role. Налаштування зберігаються у браузері.
-4. Увійдіть тестовим акаунтом. Якщо пошта не підтверджена, завершіть підтвердження через Supabase. Перевірте створення, редагування, видалення та повторний вхід. Перевірте ізоляцію двома тестовими акаунтами перед використанням реальних даних.
-5. Safari → Поділитися → На початковий екран.
-Схема: notes(id,user_id,title,subject,content,created_at), tasks(id,user_id,title,completed), profiles(user_id,name,theme). Потрібні RLS та відповідні права authenticated. Схему tasks припущено зі скриншота. Реальне підключення не тестувалося. Інтернет потрібен для авторизації та даних. Не завантажуйте дані пацієнтів. PDF, ШІ, нагадування, картки, тести та розклад ще не реалізовані. Публікація не виконана.
+MedStudy 2.2
+Replace index.html, style.css, app.js, sw.js, manifest.json in the existing GitHub Pages repository. Keep icon.png (included). No SQL migration. Existing Supabase public URL and publishable key are configured. Never use service_role or secret keys in browser code. Avatar and accent are local per account; theme and learning records use existing tables. Check Supabase Auth URL Configuration allows the published site. Online connection is required for login and database operations. Test with two separate accounts before sharing. Static syntax checked, live Supabase not tested.
